@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title data-i18n="documentTitle">Classnote — Student report generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Classnote home" data-i18n-aria="home">
+        <span class="brand-mark">c</span>
+        <span>classnote<span class="brand-dot">.</span></span>
+      </a>
+      <div class="topbar-right">
+        <label class="language-picker">
+          <span class="visually-hidden" data-i18n="language">Language</span>
+          <select id="language-select" aria-label="Language" data-i18n-aria="language">
+            <option value="en">English</option>
+            <option value="zh">简体中文</option>
+            <option value="bi">EN + 中文</option>
+          </select>
+        </label>
+        <span class="account-email" id="account-email" hidden></span>
+        <button class="button button-account" id="account-button" data-i18n="signIn" type="button">Sign in</button>
+        <span class="save-status"><span class="save-dot"></span><span id="save-status-text" data-i18n="savedDevice">Saved on this device</span></span>
+        <button class="button button-dark" id="print-button" type="button">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7V2h10v5M5 14H3V8h14v6h-2M5 11h10v7H5z" /></svg>
+          <span data-i18n="exportReport">Export report</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="editor">
+        <div class="editor-heading">
+          <div>
+            <p class="eyebrow" data-i18n="reportBuilder">REPORT BUILDER</p>
+            <h1 data-i18n="mainHeading">Your next great report.</h1>
+            <p class="subheading" data-i18n="subheading">A thoughtful update, made simple.</p>
+          </div>
+          <button class="icon-button" id="reset-button" type="button" aria-label="Reset to sample report" data-i18n-aria="resetSample">↺</button>
+        </div>
+
+        <section class="form-section template-section">
+          <div class="section-title-row">
+            <h2 data-i18n="chooseStyle">Choose a style</h2>
+            <span class="step-number">01</span>
+          </div>
+          <div class="template-options" role="radiogroup" aria-label="Report style" data-i18n-aria="chooseStyle">
+            <label class="template-option selected" data-template-option="visual">
+              <input type="radio" name="template" value="visual" checked />
+              <span class="template-thumb visual-thumb"><i></i><i></i><i></i><b></b></span>
+              <span class="template-copy"><strong data-i18n="visualStyle">Bright & visual</strong><small data-i18n="visualDescription">Colorful, with score cards</small></span>
+              <span class="radio-mark"></span>
+            </label>
+            <label class="template-option" data-template-option="minimal">
+              <input type="radio" name="template" value="minimal" />
+              <span class="template-thumb minimal-thumb"><i></i><i></i><i></i><b></b></span>
+              <span class="template-copy"><strong data-i18n="minimalStyle">Clean & minimal</strong><small data-i18n="minimalDescription">Simple, story-first layout</small></span>
+              <span class="radio-mark"></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-section roster-section">
+          <div class="section-title-row">
+            <h2 data-i18n="students">My students</h2>
+            <span class="step-number">↗</span>
+          </div>
+          <p class="section-hint" data-i18n="studentListHint">Save a roster and reuse student details each week.</p>
+          <label class="field">
+            <span data-i18n="selectStudent">Choose a saved student</span>
+            <select id="student-picker" disabled></select>
+          </label>
+          <div class="roster-actions">
+            <button class="button button-roster" id="save-student-button" type="button" disabled data-i18n="addStudent">Add current student</button>
+            <button class="button button-remove" id="delete-student-button" type="button" disabled data-i18n="deleteStudent">Remove from list</button>
+          </div>
+          <p class="roster-status" id="roster-status" role="status" data-i18n="rosterConfig">Configure Firebase to enable accounts and synced student lists.</p>
+        </section>
+
+        <section class="form-section">
+          <div class="section-title-row">
+            <h2 data-i18n="studentDetails">Student details</h2>
+            <span class="step-number">02</span>
+          </div>
+          <div class="field-grid">
+            <label class="field full"><span data-i18n="studentName">Student name</span><input id="student" data-field="student" type="text" value="Aiden" /></label>
+            <label class="field"><span data-i18n="teacher">Teacher</span><input id="teacher" data-field="teacher" type="text" value="Russell" /></label>
+            <label class="field"><span data-i18n="classLevel">Class / level</span><input id="className" data-field="className" type="text" value="Grade 2" /></label>
+            <label class="field full"><span data-i18n="lessonTopic">Lesson topic</span><input id="topic" data-field="topic" type="text" value="MATTER — Closer Look G2" /></label>
+            <label class="field"><span data-i18n="reportPeriod">Report period</span><input id="period" data-field="period" type="text" value="Week 4 · March 2026" /></label>
+            <label class="field"><span data-i18n="reportDate">Report date</span><input id="date" data-field="date" type="date" value="2026-03-01" /></label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-title-row">
+            <h2 data-i18n="assessment">Weekly assessment</h2>
+            <span class="step-number">03</span>
+          </div>
+          <p class="section-hint" data-i18n="rateHint">Rate each area from 1 to 5.</p>
+          <div class="score-fields">
+            <label class="score-field"><span data-i18n="behaviour">Behaviour</span><select data-score="behaviour" aria-label="Behaviour score" data-i18n-aria="behaviour"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></label>
+            <label class="score-field"><span data-i18n="attendance">Attendance</span><select data-score="attendance" aria-label="Attendance score" data-i18n-aria="attendance"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>
+            <label class="score-field"><span data-i18n="effort">Effort</span><select data-score="effort" aria-label="Effort score" data-i18n-aria="effort"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+            <label class="score-field"><span data-i18n="participation">Participation</span><select data-score="participation" aria-label="Participation score" data-i18n-aria="participation"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+            <label class="score-field"><span data-i18n="understanding">Understanding</span><select data-score="understanding" aria-label="Understanding score" data-i18n-aria="understanding"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+          </div>
+        </section>
+
+        <section class="form-section last-section">
+          <div class="section-title-row">
+            <h2 data-i18n="learningNotes">Learning notes</h2>
+            <span class="step-number">04</span>
+          </div>
+          <label class="field text-field"><span data-i18n="wentWell">What went well?</span><textarea data-field="strength" rows="3">Shows a real strength in answering vocabulary-related questions and often shares thoughtful ideas in class.</textarea></label>
+          <label class="field text-field"><span data-i18n="nextStep">Next step</span><textarea data-field="improvement" rows="3">Keep practising phonics sounds (“ai,” “br” and “th”) and use them confidently in new words.</textarea></label>
+          <label class="field text-field"><span data-i18n="lessonSummary">Lesson summary</span><textarea data-field="summary" rows="4">We explored the topic of matter and how materials can change. There was a good understanding of the ideas covered so far.</textarea></label>
+          <label class="field text-field"><span data-i18n="nextLesson">Next lesson</span><textarea data-field="nextLesson" rows="3">We’ll continue from page 299 of Closer Look G2, then move on to Lesson 3, which focuses on solids.</textarea></label>
+        </section>
+        <p class="privacy-note"><span>✦</span> <span data-i18n="privateNote">Your report is saved privately in this browser.</span></p>
+      </aside>
+
+      <section class="preview-area" aria-label="Live preview" data-i18n-aria="livePreview">
+        <div class="preview-toolbar">
+          <div class="preview-title"><span class="live-indicator"></span><strong data-i18n="livePreview">Live preview</strong><span class="page-count" id="page-count">2 pages</span></div>
+          <span class="preview-tip" data-i18n="previewTip">Ready to print or save as PDF</span>
+        </div>
+        <div class="report-stack" id="report-preview" aria-live="polite"></div>
+      </section>
+    </main>
+    <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+      <button class="dialog-close" id="auth-close" type="button" aria-label="Close" data-i18n-aria="close">×</button>
+      <div id="auth-config-message" hidden>
+        <h2 data-i18n="configureAccount">Set up Firebase to enable accounts</h2>
+        <p data-i18n="configureSteps">Add your Firebase web app settings to firebase-config.js. See README.md for setup steps.</p>
+      </div>
+      <form id="auth-form">
+        <p class="eyebrow" data-i18n="account">ACCOUNT</p>
+        <h2 id="auth-title" data-i18n="accountTitle">Sign in to your account</h2>
+        <p class="dialog-subheading" data-i18n="accountSubheading">Create an account to sync your student list.</p>
+        <label class="field"><span data-i18n="email">Email</span><input name="email" type="email" autocomplete="email" required /></label>
+        <label class="field"><span data-i18n="password">Password</span><input name="password" type="password" autocomplete="current-password" minlength="6" required /></label>
+        <button class="button button-dark dialog-submit" id="auth-submit" type="submit" data-i18n="submitSignIn">Sign in</button>
+        <button class="text-button" id="auth-mode-toggle" type="button" data-i18n="switchToSignUp">New here? Create an account</button>
+      </form>
+      <p class="auth-message" id="auth-message" role="status"></p>
+    </dialog>
+    <script type="importmap">
+      {
+        "imports": {
+          "firebase/app": "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js",
+          "firebase/auth": "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js",
+          "firebase/firestore": "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js"
+        }
+      }
+    </script>
+    <script src="/firebase-config.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
